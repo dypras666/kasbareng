@@ -1,0 +1,158 @@
+/* Arah: gambar App Store Kas Bareng. ENERGY 2, RHYTHM 3, MOTION 1.
+   Warna: empat warna kertas untuk membedakan topik, hijau tua untuk teks dan bagian yang tenang.
+   Huruf: Rockwell, sama dengan gambar App Store, sudah ada di iPhone dan Mac. Isi memakai huruf sistem seperti aplikasinya.
+   Ciri: lembar kertas miring di belakang layar, seperti nota yang ditumpuk.
+   Satu tema: warna kertas adalah identitasnya, jadi tidak ada mode gelap. */
+:root {
+  color-scheme: light;
+  --hijau: #A9DBBE; --kuning: #FFD561; --merah-muda: #F5B5C3; --biru: #A9CBEE;
+  --tinta: #0E3B35; --isi: #24453F; --kertas: #FFF; --meja: #F4F7F5; --garis: #CBD8D3;
+  --judul: Rockwell, "Rockwell Nova", "Roboto Slab", "Noto Serif", Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0 }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px }
+body { background: var(--meja); color: var(--isi); font: 1.0625rem/1.6 system-ui, -apple-system, sans-serif }
+img, video { display: block; max-width: 100%; height: auto }
+h1, h2 { font-family: var(--judul); font-weight: 700; color: var(--tinta); letter-spacing: -.02em; text-wrap: balance }
+h1 { font-size: clamp(2.75rem, 1.6rem + 5.2vw, 5.25rem); line-height: 1 }
+h2 { font-size: clamp(1.875rem, 1.4rem + 2vw, 3rem); line-height: 1.08 }
+h3 { font-size: 1.0625rem; color: var(--tinta) }
+p { max-width: 34em; text-wrap: pretty }
+h2 + p { margin-top: 18px }
+p + p { margin-top: 12px }
+a { color: inherit; text-underline-offset: 3px }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-radius: 4px }
+.gelap :focus-visible { outline-color: #FFF }
+.lewati { position: absolute; left: -999px; z-index: 2; padding: 12px 16px; background: var(--kertas); color: var(--tinta) }
+.lewati:focus { left: 16px; top: 16px }
+.isi { width: min(1120px, 100% - 40px); margin-inline: auto }
+
+/* Pembuka */
+.pembuka { background: var(--hijau); overflow: clip }
+.atas { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px }
+.merek { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; color: var(--tinta); text-decoration: none }
+.merek img { width: 36px; border-radius: 9px }
+.atas nav { display: flex; gap: 4px }
+.atas nav a { display: grid; place-items: center; min-height: 44px; padding-inline: 12px; font-weight: 600; color: var(--tinta); text-decoration: none }
+.atas nav a:hover { text-decoration: underline }
+.pembuka .kolom { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center }
+.pembuka .kata { padding-block: 40px 88px }
+.pembuka .kata > p { margin-top: 24px; font-size: 1.25rem; line-height: 1.5; max-width: 26em }
+.tombol { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px }
+.tombol a { display: inline-flex; align-items: center; min-height: 52px; padding: 10px 24px; border-radius: 12px; font-weight: 650; text-decoration: none; border: 2px solid var(--tinta); color: var(--tinta) }
+.tombol a.utama { background: var(--tinta); color: #FFF }
+.tombol a:hover { text-decoration: underline }
+.pembuka .kata > p.toko { font-size: 1rem; margin-top: 20px }
+
+/* Ponsel di atas lembar kertas. `--a` dan `--b` warna lembarnya. */
+.ponsel { position: relative; width: min(380px, 80%); margin-inline: auto; isolation: isolate }
+.ponsel::before, .ponsel::after { content: ""; position: absolute; z-index: -1; inset: 5% -5% 4%; border-radius: 6px }
+.ponsel::before { background: var(--a); rotate: -5deg }
+.ponsel::after { background: var(--b); rotate: 4deg }
+.ponsel.turun { align-self: end }
+.ponsel.turun::before, .ponsel.turun::after { bottom: -20% }
+
+/* Video */
+.gelap { background: var(--tinta); color: #CFE2DC }
+.gelap h2, .gelap h3 { color: #FFF }
+.video { padding-block: 72px }
+.video h2 { margin-bottom: 32px }
+.video video { width: 100%; border-radius: 14px; background: #0B2E29 }
+.tegak { display: none }
+
+/* Nota */
+.nota { background: var(--kuning); overflow: clip }
+.nota .isi { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; align-items: center; padding-block: 88px }
+.nota ul { margin-top: 28px; padding: 0; list-style: none; border-top: 2px solid var(--tinta) }
+.nota li { padding-block: 14px; border-bottom: 1px solid #0E3B3555 }
+
+/* Invoice dan kontrak: dua lembar bersisian */
+.dokumen { display: grid; grid-template-columns: 1fr 1fr }
+.dokumen > div { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 48px; padding: 80px max(20px, 5vw) 0; overflow: clip }
+.dokumen .invoice { background: var(--merah-muda); padding-left: max(20px, 50vw - 560px) }
+.dokumen .kontrak { background: var(--biru); padding-right: max(20px, 50vw - 560px) }
+.dokumen .ponsel { height: 480px }
+
+/* Gaji */
+.gaji .isi { display: grid; grid-template-columns: 1fr 1.15fr; gap: 72px; align-items: center; padding-block: 112px }
+.slip { position: relative; isolation: isolate; rotate: 1.5deg }
+.slip img { width: 100%; border: 1px solid var(--garis) }
+.slip::before { content: ""; position: absolute; z-index: -1; inset: 3% -3% -5% 4%; background: var(--merah-muda); rotate: 3deg }
+
+/* Laporan */
+.laporan { background: var(--hijau); overflow: clip }
+.laporan .isi { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 40px; padding-top: 88px }
+.laporan .kata { padding-bottom: 88px }
+/* Lebih pendek dari gambarnya, supaya ponselnya selalu terpotong tepat di tepi bagian. */
+.laporan .ponsel { align-self: end; width: 100%; max-width: 330px; aspect-ratio: 1 / 1.72 }
+.laporan .ponsel:last-child { aspect-ratio: 1 / 1.5 }
+
+/* Peran */
+.peran { padding-block: 104px }
+.tabel { margin-top: 36px; overflow-x: auto }
+table { width: 100%; border-collapse: collapse; background: var(--kertas) }
+caption { text-align: left; padding-bottom: 12px }
+th, td { padding: 14px 16px; border-bottom: 1px solid var(--garis); text-align: center }
+thead th { color: var(--tinta); border-bottom: 2px solid var(--tinta) }
+tbody th, thead th:first-child { text-align: left; font-weight: 500 }
+td.ya { font-weight: 650; color: var(--tinta) }
+td.tidak { color: #5C706A }
+
+/* Enkripsi dan syarat */
+.enkripsi { padding-block: 96px }
+.enkripsi .isi { display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px 72px }
+.enkripsi dl { display: grid; gap: 24px }
+.enkripsi dt { font-weight: 700; color: #FFF }
+.enkripsi a { color: #FFF }
+.syarat { padding-block: 96px }
+.syarat dl { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 72px }
+dt { font-weight: 700; color: var(--tinta) }
+dd { margin: 4px 0 0; max-width: 34em }
+
+footer { background: var(--kuning); color: var(--tinta) }
+footer .isi { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-block: 28px }
+footer .tautan { display: flex; flex-wrap: wrap; gap: 4px 24px }
+footer .tautan a { display: inline-flex; align-items: center; min-height: 44px }
+
+/* Kebijakan privasi */
+.naskah { padding-block: 40px 96px; max-width: 760px }
+.naskah h1 { font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem) }
+.naskah h2 { font-size: 1.5rem; margin: 44px 0 12px }
+.naskah ul { padding-left: 20px; margin-top: 8px }
+.naskah li + li { margin-top: 8px }
+.naskah p { max-width: none }
+.naskah h2 + p { margin-top: 0 }
+.naskah h1 + p, .naskah ul + p { margin-top: 16px }
+
+@media (max-width: 860px) {
+  .pembuka .kolom, .nota .isi, .gaji .isi, .enkripsi .isi, .syarat dl { grid-template-columns: minmax(0, 1fr) }
+  .pembuka .kolom { gap: 8px }
+  .pembuka .kata { padding-block: 24px 40px }
+  .pembuka .ponsel { height: 440px }
+  .nota .isi, .gaji .isi { gap: 56px; padding-block: 64px }
+  .nota .kata { order: -1 }
+  .dokumen { grid-template-columns: minmax(0, 1fr) }
+  .dokumen > .invoice, .dokumen > .kontrak { padding: 64px 20px 0 }
+  .dokumen .ponsel { height: 420px }
+  .laporan .isi { grid-template-columns: 1fr 1fr; gap: 24px; padding-top: 64px }
+  .laporan .kata { grid-column: 1 / -1; padding-bottom: 24px }
+  .slip { width: min(100%, 540px) }
+  .peran, .enkripsi, .syarat { padding-block: 64px }
+}
+@media (max-width: 600px) {
+  .atas nav a { padding-inline: 8px }
+  .atas nav a.lebar { display: none }
+  .tombol a { width: 100%; justify-content: center }
+  .lebar { display: none }
+  .tegak { display: block }
+  .video { padding-block: 56px }
+  /* Tabel menjadi kartu per pekerjaan supaya tidak perlu digeser. */
+  .tabel table, .tabel tbody, .tabel tr { display: block }
+  .tabel caption { display: block }
+  .tabel thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .tabel tr { display: grid; grid-template-columns: 1fr 1fr; padding: 14px 16px; border-bottom: 1px solid var(--garis) }
+  .tabel tbody th { grid-column: 1 / -1; padding: 0 0 6px; border: 0; font-weight: 700; color: var(--tinta) }
+  .tabel td { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border: 0; margin-right: 16px }
+  .tabel td::before { content: attr(data-peran); font-weight: 400; color: var(--isi) }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
